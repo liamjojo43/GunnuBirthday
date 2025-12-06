@@ -52,8 +52,6 @@ const reasonsArr = [
     "Your intelligence",
     "Your dreams",
     "Your warmth",
-    "Obvioulsy your tits",
-    "And your beautiful mhh hmmmm😏",
     "You being YOU."
 ];
 document.getElementById("reasons").innerHTML = reasonsArr.map(r => `<li>${r}</li>`).join("");
@@ -262,5 +260,6 @@ document.getElementById('show-collage').onclick = () => {
         setTimeout(() => { img.style.opacity = 1; img.style.transform = 'scale(1.1) rotate(' + Math.random() * 15 + 'deg)'; }, 100 * i);
     });
 };
+
 
 
