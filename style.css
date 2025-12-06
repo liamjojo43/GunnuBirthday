@@ -1,0 +1,661 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@500;700&display=swap');
+
+:root {
+    --accent: #ff4f8b;
+    --accent-soft: #ffe1f0;
+    --accent-strong: #ff2f79;
+    --card-bg: #ffffff;
+    --card-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    --text-muted: #7a7a7a;
+}
+
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffe5ec, #fff6fa);
+    color: #444;
+    overflow-x: hidden;
+}
+
+/* ENTER SCREEN */
+#enter-screen {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, #ffc3d6, #ffe6f1);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.enter-title {
+    font-size: 3rem;
+    font-family: 'Playfair Display';
+    color: var(--accent);
+    margin-bottom: 25px;
+}
+
+#enter-btn {
+    padding: 12px 32px;
+    font-size: 1.2rem;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 6px 14px rgba(255, 0, 120, 0.3);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+#enter-btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 8px 18px rgba(255, 0, 120, 0.4);
+}
+
+/* Hearts */
+#heart-container {
+    position: fixed;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* Sparkles */
+#sparkle-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    pointer-events: none;
+}
+
+/* Music button */
+.music-btn {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    font-size: 25px;
+    background: white;
+    padding: 10px 12px;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+    z-index: 10;
+}
+.hero h1 {
+    position: relative;
+}
+
+.hero h1::before {
+    content: "👑";
+    position: absolute;
+    top: -34px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.8rem;
+}
+
+.hero p.subtitle {
+    max-width: 460px;
+    margin: 10px auto 0;
+}
+
+
+.hero {
+    text-align: center;
+    padding: 80px 20px 60px;
+    background: linear-gradient(120deg, #ffd6e8, #fff1f7);
+    position: relative;
+}
+
+h1 {
+    font-size: 3rem;
+    color: var(--accent);
+    font-family: 'Playfair Display';
+}
+
+.subtitle {
+    font-size: 1.3rem;
+    color: var(--text-muted);
+}
+
+/* Shared card style */
+.section {
+    margin: 50px auto;
+    width: 90%;
+    max-width: 900px;
+    text-align: center;
+    background: var(--card-bg);
+    padding: 35px 30px 32px;
+    border-radius: 25px;
+    box-shadow: var(--card-shadow);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Cute sparkle in corner of each card */
+.section::before {
+    content: "✧";
+    position: absolute;
+    top: 18px;
+    left: 22px;
+    font-size: 1.2rem;
+    opacity: 0.35;
+    color: var(--accent);
+}
+
+h2 {
+    color: var(--accent);
+    font-family: 'Playfair Display';
+    margin-bottom: 18px;
+    position: relative;
+}
+
+/* Underline accent for h2 */
+h2::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: -6px;
+    width: 80px;
+    height: 3px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-soft));
+    opacity: 0.8;
+}
+
+
+/* Timeline */
+.timeline {
+    margin-top: 25px;
+}
+
+.event {
+    position: relative;
+    padding: 14px 18px 14px 52px;
+    margin-bottom: 18px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #fff7fb, #ffe6f4);
+    box-shadow: 0 6px 16px rgba(255, 143, 196, 0.12);
+    text-align: left;
+}
+
+/* Left border replaced with soft dot + line */
+.event::before {
+    content: "🌸";
+    position: absolute;
+    left: 16px;
+    top: 14px;
+    font-size: 1.2rem;
+}
+
+.event h3 {
+    margin: 0 0 4px;
+    color: var(--accent-strong);
+    font-size: 1.05rem;
+}
+
+.event p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: #666;
+}
+
+
+/* Reasons */
+.reasons-container {
+    max-height: 260px;
+    overflow-y: auto;
+    padding: 14px 10px 14px 6px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(255, 240, 247, 0.9), rgba(255, 222, 239, 0.9));
+    border: 1px solid rgba(255, 167, 206, 0.4);
+    box-shadow: 0 8px 18px rgba(255, 143, 196, 0.15);
+}
+
+/* Remove default bullets */
+.reasons-list {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+}
+
+/* Cute pill items with heart icons */
+.reasons-list li {
+    position: relative;
+    margin: 6px 4px;
+    padding: 8px 16px 8px 42px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+    line-height: 1.4;
+    text-align: left;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 3px 10px rgba(255, 143, 196, 0.15);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+/* Heart bullet */
+.reasons-list li::before {
+    content: "💖";
+    position: absolute;
+    left: 16px;
+    font-size: 1.1rem;
+}
+
+/* Subtle hover effect */
+.reasons-list li:hover {
+    transform: translateY(-1px);
+    background: #fff5fb;
+    box-shadow: 0 5px 14px rgba(255, 120, 190, 0.25);
+}
+
+
+/* Glow effect */
+.glow {
+    animation: softGlow 3s infinite alternate ease-in-out;
+}
+
+@keyframes softGlow {
+    from { filter: drop-shadow(0 0 6px #ffcce1); }
+    to { filter: drop-shadow(0 0 18px #ff9ec4); }
+}
+
+/* Typewriter */
+.typewriter {
+    overflow: hidden;
+    border-right: 2px solid #ff4f8b;
+    white-space: nowrap;
+    animation: typing 6s steps(50), blink .7s infinite;
+}
+
+@keyframes typing { from { width: 0; } to { width: 100%; } }
+@keyframes blink { 50% { border-color: transparent; } }
+
+/* Animations */
+.fade-in { opacity: 0; transform: translateY(30px); transition: .8s ease; }
+.appear { opacity: 1 !important; transform: translateY(0) !important; }
+
+.slide-left { opacity: 0; transform: translateX(-40px); transition: .8s ease; }
+.slide-left.appear { opacity: 1; transform: translateX(0); }
+
+/* Hearts */
+.heart {
+    position: absolute;
+    bottom: -20px;
+    font-size: 20px;
+    animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+    to { transform: translateY(-120vh); opacity: 0; }
+}
+
+/* ---------- Carousel (replace your old carousel CSS with this) ---------- */
+.carousel {
+    position: relative;
+    width: 100%;
+    height: 400px;           /* desktop height */
+    max-width: 100%;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #fff2f8;     /* subtle placeholder while images load */
+    display: block;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.04);
+}
+
+/* Make each image cover the whole carousel area cleanly */
+.carousel img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;       /* crops nicely to fill area */
+    object-position: center;
+    display: block;
+    opacity: 0;
+    transform: scale(1.03);  /* slight zoom-out when active for parallax feel */
+    transition: opacity 1s ease-in-out, transform 1.1s ease;
+    will-change: opacity, transform;
+}
+
+/* visible slide */
+.carousel img.active {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* optional: add subtle slide fade for next/prev feel */
+.carousel img.next, .carousel img.prev {
+    opacity: 0;
+}
+
+/* small dots/navigation container (optional if you add JS later) */
+.carousel-dots {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 12px;
+    display: flex;
+    gap: 8px;
+    z-index: 5;
+}
+
+.carousel-dots button {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255,255,255,0.6);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.carousel-dots button.active {
+    background: #ff6fa7; /* highlight color */
+}
+
+/* responsive */
+@media (max-width: 900px) {
+    .carousel { height: 320px; }
+}
+@media (max-width: 600px) {
+    .carousel { height: 220px; border-radius: 14px; }
+}
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@500;700&display=swap');
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffe5ec, #fff6fa);
+    color: #444;
+    overflow-x: hidden;
+}
+
+/* ENTER SCREEN */
+#enter-screen {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, #ffc3d6, #ffe6f1);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+.enter-title {
+    font-size: 3rem;
+    font-family: 'Playfair Display';
+    color: #ff4f8b;
+    margin-bottom: 25px;
+}
+#enter-btn {
+    padding: 12px 32px;
+    font-size: 1.2rem;
+    background: #ff4f8b;
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 6px 14px rgba(255,0,120,0.3);
+    transition: transform .2s ease;
+}
+#enter-btn:hover { transform: scale(1.08); }
+
+/* Hearts */
+#heart-container {
+    position: fixed;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* Sparkles & Shooting Stars */
+#sparkle-canvas, #shooting-stars-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Music button */
+.music-btn {
+    position: fixed;
+    top: 15px; right: 15px;
+    font-size: 25px;
+    background: white;
+    padding: 10px 12px;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+    z-index: 10;
+}
+
+.hero {
+    text-align: center;
+    padding: 80px 20px;
+    background: linear-gradient(120deg, #ffd6e8, #fff1f7);
+}
+h1 { font-size: 3rem; color: #ff4f8b; font-family: 'Playfair Display'; }
+.subtitle { font-size: 1.3rem; color: #7a7a7a; }
+
+.section {
+    margin: 50px auto;
+    width: 90%;
+    max-width: 900px;
+    text-align: center;
+    background: #fff;
+    padding: 35px;
+    border-radius: 25px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+h2 { color: #ff4f8b; font-family: 'Playfair Display'; }
+
+/* Timeline */
+.event { padding-left: 15px; border-left: 4px solid #ffb3cd; margin-bottom: 20px; }
+
+/* Reasons */
+.reasons-container { max-height: 250px; overflow-y: auto; padding-right: 10px; border-radius: 10px; }
+.reasons-list li { line-height: 2; }
+
+/* Glow effect */
+.glow { animation: softGlow 3s infinite alternate ease-in-out; }
+@keyframes softGlow { from { filter: drop-shadow(0 0 6px #ffcce1); } to { filter: drop-shadow(0 0 18px #ff9ec4); } }
+
+/* Typewriter */
+.typewriter { overflow: hidden; border-right: 2px solid #ff4f8b; white-space: nowrap; animation: typing 6s steps(50), blink .7s infinite; }
+@keyframes typing { from { width: 0; } to { width: 100%; } }
+@keyframes blink { 50% { border-color: transparent; } }
+
+/* Animations */
+.fade-in { opacity: 0; transform: translateY(30px); transition: .8s ease; }
+.appear { opacity: 1 !important; transform: translateY(0) !important; }
+.slide-left { opacity: 0; transform: translateX(-40px); transition: .8s ease; }
+.slide-left.appear { opacity: 1; transform: translateX(0); }
+
+/* Hearts */
+.heart { position: absolute; bottom: -20px; font-size: 20px; animation: floatUp linear forwards; }
+@keyframes floatUp { to { transform: translateY(-120vh); opacity: 0; } }
+
+/* Gift unwrap */
+/* Gift unwrap */
+#gift-box {
+    font-size: 80px;
+    cursor: pointer;
+    transition: transform .5s ease, filter .3s ease;
+    display: inline-block;
+    margin-top: 10px;
+}
+
+#gift-box:hover {
+    transform: scale(1.2) rotate(-10deg);
+    filter: drop-shadow(0 6px 14px rgba(255, 79, 139, 0.5));
+}
+
+/* Hidden by default */
+#gift-content {
+    display: none;
+    margin-top: 24px;
+}
+
+/* When you want to hide via class as well */
+.hidden {
+    display: none;
+}
+
+/* Box that holds all 6 photos */
+.gift-photos-grid {
+    max-width: 520px;
+    margin: 0 auto 14px;
+    padding: 16px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #ffe4f2, #fff6fb);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+/* Individual photos inside the box */
+.gift-photos-grid img {
+    width: 100%;
+    aspect-ratio: 3 / 4;       /* nice portrait-ish cards */
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Hover jiggle */
+.gift-photos-grid img:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.18);
+}
+
+/* Caption under the box */
+#gift-content p {
+    margin-top: 8px;
+    font-size: 0.98rem;
+    color: #7a7a7a;
+}
+
+
+/* Carousel */
+.carousel { position: relative; width: 100%; height: 400px; max-width: 100%; overflow: hidden; border-radius: 20px; background: #fff2f8; display: block; box-shadow: 0 8px 20px rgba(0,0,0,0.04); }
+.carousel img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; opacity: 0; transform: scale(1.03); transition: opacity 1s ease-in-out, transform 1.1s ease; }
+.carousel img.active { opacity: 1; transform: scale(1); }
+
+/* Heart game */
+#heart-score { font-weight: bold; margin-top: 10px; }
+
+/* Collage */
+#collage-container { position: relative; width: 100%; height: 400px; margin-top: 20px; overflow: hidden; }
+.collage-img { position: absolute; width: 120px; border-radius: 15px; opacity: 0; transition: all 1s ease; }
+
+/* responsive */
+@media (max-width: 900px) { .carousel { height: 320px; } }
+@media (max-width: 600px) { .carousel { height: 220px; border-radius: 14px; } }
+
+#heart-box {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    background: radial-gradient(circle at top left, #ffeaf4, #ffcadd);
+    border-radius: 22px;
+    overflow: hidden;
+    margin-top: 20px;
+    border: 1px solid rgba(255, 143, 196, 0.4);
+    box-shadow: 0 10px 25px rgba(255, 143, 196, 0.18);
+}
+
+#heart-game p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+#heart-score {
+    font-weight: 600;
+    margin-top: 12px;
+    color: var(--accent-strong);
+}
+
+.heart-game-heart {
+    position: absolute;
+    font-size: 40px;      /* bigger hearts */
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.heart-game-heart:hover {
+    transform: scale(1.3) rotate(-10deg);
+}
+
+footer {
+    text-align: center;
+    padding: 24px 16px 30px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    opacity: 0.9;
+}
+
+footer::before {
+    content: "ꕥ";
+    display: block;
+    font-size: 1.5rem;
+    margin-bottom: 4px;
+    color: var(--accent);
+}
+
+#show-collage {
+    padding: 10px 26px;
+    border-radius: 999px;
+    border: none;
+    margin-left: 40px;
+    align-items: center;
+    background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+    color: #fff;
+    font-size: 0.98rem;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(255, 0, 120, 0.4);
+    letter-spacing: 0.02em;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+#show-collage:hover {
+    transform: translateY(-1px) scale(1.02);
+    box-shadow: 0 10px 22px rgba(255, 0, 120, 0.5);
+    filter: brightness(1.03);
+}
+
+/* Portrait video styling */
+.video-wrapper {
+    max-width: 360px;          /* good width for portrait */
+    margin: 20px auto 0;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+    background: #000;
+}
+
+/* Make sure video keeps portrait shape */
+#birthday-video {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 9 / 16;      /* portrait aspect */
+    object-fit: cover;
+    display: block;
+}
+
+/* Cute caption under video */
+.video-caption {
+    margin-top: 12px;
+    font-size: 0.95rem;
+    color: #777;
+}

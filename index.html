@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, My Love ❤️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ENTER SCREEN -->
+    <div id="enter-screen">
+        <h1 class="enter-title">For My Gunnuu ❤️</h1>
+        <button id="enter-btn">Enter My Love</button>
+    </div>
+
+    <!-- Floating Hearts -->
+    <div id="heart-container"></div>
+
+    <!-- Sparkles Canvas -->
+    <canvas id="sparkle-canvas"></canvas>
+
+    <!-- Shooting Stars Canvas -->
+    <canvas id="shooting-stars-canvas"></canvas>
+
+    <!-- Music Button -->
+    <div class="music-btn" onclick="toggleMusic()">🎵</div>
+    <audio id="bg-music" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- MAIN CONTENT -->
+    <div id="content" style="display:none">
+
+        <!-- HERO -->
+        <div class="hero fade-in">
+            <h1>Happy Birthday, Gunnuu ❤️</h1>
+            <p class="subtitle">To the girl who makes my world magical ✨</p>
+        </div>
+
+        <!-- GIFT UNWRAP -->
+        <section class="section fade-in" id="gift-section">
+            <h2>Open Your Surprise 🎁</h2>
+
+            <!-- Clickable gift -->
+            <div id="gift-box" onclick="unwrapGift()">🎁</div>
+
+            <!-- Hidden content that appears after unwrap -->
+            <div id="gift-content" class="hidden">
+                <div class="gift-photos-grid">
+                    <img src="special1.jpg" alt="Special Surprise 1">
+                    <img src="special2.jpg" alt="Special Surprise 2">
+                    <img src="special3.jpg" alt="Special Surprise 3">
+                    <img src="special4.jpg" alt="Special Surprise 4">
+                    <img src="special5.jpg" alt="Special Surprise 5">
+                    <img src="special6.jpg" alt="Special Surprise 6">
+                </div>
+                <p>Happy Birthday, to the little Gunnuuuu! 💖</p>
+            </div>
+        </section>
+
+
+        <!-- CAROUSEL -->
+        <section class="section fade-in" id="photos">
+            <h2>Our Favorite Memories 📸</h2>
+            <div class="carousel glow">
+                <img src="IMG_2401.jpg" class="active">
+                <img src="IMG_2470.jpg">
+                <img src="IMG_2530.jpg">
+                <img src="Snapchat-1127622771.jpg">
+                <img src="IMG-20251202-WA0013.jpg">
+                <img src="IMG-20251202-WA0014.jpg">
+                <img src="IMG-20251202-WA0030.jpg">
+                <img src="IMG-20251202-WA0008.jpg">
+                <img src="IMG-20251202-WA0024.jpg">
+            </div>
+        </section>
+
+        <!-- TIMELINE -->
+        <section class="section fade-in">
+            <h2>Our Journey Together 🕒</h2>
+            <div class="timeline">
+                <div class="event slide-left">
+                    <h3>✨ The Day We Texted</h3>
+                    <p>It all started with a hieee...</p>
+                </div>
+                <div class="event slide-left">
+                    <h3>💕 Our First Meet</h3>
+                    <p>I knew at that moment you were special.</p>
+                </div>
+                <div class="event slide-left">
+                    <h3>🌙 Late Night Talks</h3>
+                    <p>Where time stopped and only we existed.</p>
+                </div>
+                <div class="event slide-left">
+                    <h3>🌸 Our First Kiss</h3>
+                    <p>One of the happiest memories of my life.</p>
+                </div>
+                <div class="event slide-left">
+                    <h3>💞 Every Moment Since</h3>
+                    <p>You make my world softer, warmer, and brighter.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- REASONS -->
+        <section class="section fade-in">
+            <h2>Reasons Why I Love You 💗</h2>
+            <div class="reasons-container">
+                <ul class="reasons-list" id="reasons"></ul>
+            </div>
+        </section>
+
+        <!-- COLLECT THE HEARTS GAME -->
+        <section class="section fade-in" id="heart-game">
+            <h2>Collect the Hearts 💘</h2>
+            <p>Click the hearts inside the box! Collect 15 for your gift!!</p>
+            <div id="heart-box"></div>
+            <div id="heart-score">Hearts Collected: 0</div>
+        </section>
+
+        <!-- COLLAGE BURST -->
+        <section class="section fade-in" id="collage-section">
+            <h2>Our Moments Collage ❤️</h2>
+            <button id="show-collage">✨ Sprinkle Our Memories ✨</button>
+            <div id="collage-container"></div>
+        </section>
+
+        <!-- FINAL BIRTHDAY WISH PAGE -->
+        <section class="section fade-in" id="final-wish" style="display:none;">
+            <h1>🎉 Happy Birthday, My Love! 🎉</h1>
+            <p>You are my sunshine, my comfort, my joy, and my greatest blessing. I love you endlessly. 💖</p>
+
+            <!-- Video Wrapper -->
+            <div class="video-wrapper">
+                <video id="birthday-video" src="wish.mp4" <!-- put your actual path here -->
+                    playsinline
+                    muted
+                    ></video>
+            </div>
+
+            <p class="video-caption">🎀 This one’s just for you. Tap play &amp; don’t forget to turn the sound on. 🎀
+            </p>
+        </section>
+
+
+        <footer class="fade-in">
+            Made with love, by Saiii❤️
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+
+</html>
+
+
